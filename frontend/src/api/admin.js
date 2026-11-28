@@ -1,0 +1,18 @@
+import http from './http'
+
+export const getAdminDashboard = () => http.get('/admin/dashboard')
+export const getAdminUsers = (params) => http.get('/admin/users', { params })
+export const getAdminOptions = () => http.get('/admin/users/options')
+export const createUser = (payload) => http.post('/admin/users', payload)
+export const updateUser = (id, payload) => http.patch(`/admin/users/${id}`, payload)
+export const setUserStatus = (id, status) => http.patch(`/admin/users/${id}/status`, { status })
+export const resetUserPassword = (id) => http.post(`/admin/users/${id}/reset-password`)
+export const getAdminCourses = (params) => http.get('/admin/courses', { params })
+export const getAdminCourse = (id) => http.get(`/admin/courses/${id}`)
+export const getCourseOptions = () => http.get('/admin/courses/options')
+export const createAdminCourse = (payload) => http.post('/admin/courses', payload)
+export const updateAdminCourse = (id, payload) => http.patch(`/admin/courses/${id}`, payload)
+export const assignTeacher = (id, teacherId) => http.patch(`/admin/courses/${id}/teacher`, { teacherId })
+export const deleteAdminCourse = (id) => http.delete(`/admin/courses/${id}`)
+export const getEnrollments = (params) => http.get('/admin/enrollments', { params })
+export const deleteEnrollment = (id) => http.delete(`/admin/enrollments/${id}`)
